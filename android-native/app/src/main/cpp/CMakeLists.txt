@@ -22,5 +22,13 @@ target_include_directories(mgbaplay PRIVATE
 )
 target_link_libraries(mgbaplay PRIVATE mgba)
 
+# mCore is a public struct whose layout depends on the same feature macros
+# used to compile libmgba. Mirror those definitions in the JNI translation unit
+# to prevent reading function pointers at the wrong offsets.
+get_target_property(MGBA_CORE_DEFINITIONS mgba COMPILE_DEFINITIONS)
+if(MGBA_CORE_DEFINITIONS)
+    target_compile_definitions(mgbaplay PRIVATE ${MGBA_CORE_DEFINITIONS})
+endif()
+
 find_library(android-log log)
 target_link_libraries(mgbaplay PRIVATE ${android-log})
