@@ -1,19 +1,24 @@
 # mGBA-Play — Android nativo
 
-## Estado desta etapa
+Projeto Android independente da aplicação Tauri existente.
 
-- Projeto Gradle/Kotlin separado em `android-native/`.
-- Identificador: `com.breno2840.mgbaplay`.
+## Implementação atual
+
+- Kotlin/Android com identificador `com.breno2840.mgbaplay`.
 - Sem Tauri e sem WebView.
-- JNI smoke test para validar o carregamento da biblioteca C++.
-- ABI inicial: `arm64-v8a`.
-- Android TV é um destino opcional; touchscreen e gamepad não são requisitos obrigatórios.
+- Biblioteca JNI C++.
+- CMake integra diretamente o núcleo mGBA deste repositório como biblioteca estática.
+- Primeiro alvo ABI: `arm64-v8a`.
+- Manifesto permite instalação em Android TV sem exigir touchscreen.
+- Tela provisória em português para validar a criação/inicialização do core.
 
-**Ainda não é um emulador funcional:** o núcleo mGBA não está ligado nesta etapa. A tela informa esse estado. O próximo passo é integrar o CMake do núcleo, confirmar o target real da biblioteca e resolver as opções/dependências do NDK antes de criar a API de emulação.
+## Limites desta etapa
+
+A inicialização do núcleo GBA é apenas um teste de integração. Ainda não há seletor de ROM, renderização de frames, áudio, controles, saves ou multiplayer. A interface provisória será substituída por Compose/Material 3 e SurfaceView depois de validar o build nativo.
 
 ## Compilação
 
-Abra esta pasta no Android Studio com JDK 17, Android SDK 36, NDK e CMake 3.22.1 instalados. O projeto ainda não inclui Gradle Wrapper próprio.
+Requer JDK 17, Android SDK 36, NDK e CMake 3.22.1. Abra a pasta `android-native/` no Android Studio. O Gradle Wrapper ainda não foi incluído.
 
 Com Gradle instalado:
 
@@ -21,4 +26,4 @@ Com Gradle instalado:
 gradle -p android-native :app:assembleDebug
 ```
 
-O APK de teste deverá ser gerado em `android-native/app/build/outputs/apk/debug/`.
+O APK deverá aparecer em `app/build/outputs/apk/debug/`.
