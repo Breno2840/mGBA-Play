@@ -6,6 +6,7 @@ plugins {
 android {
     namespace = "com.breno2840.mgbaplay"
     compileSdk = 36
+    ndkVersion = "27.2.12479018"
 
     defaultConfig {
         applicationId = "com.breno2840.mgbaplay"
